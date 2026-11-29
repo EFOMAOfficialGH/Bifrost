@@ -15,6 +15,14 @@ void main() {
       'جارٍ إرسال report.pdf',
     );
     expect(AppLocalizations.translateFor('ar', '5 minutes ago'), 'منذ 5 دقيقة');
+    expect(
+      AppLocalizations.translateFor('ar', 'Streamable music'),
+      'الموسيقى المتدفقة',
+    );
+    expect(
+      AppLocalizations.translateFor('ar', 'Repeat playlist'),
+      'تكرار قائمة التشغيل',
+    );
   });
 
   test('Arabic UI uses RTL language and preserves language-choice labels', () {

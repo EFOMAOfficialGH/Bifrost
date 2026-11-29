@@ -28,6 +28,8 @@ import 'core/platform/windows_file_location.dart';
 import 'core/platform/windows_startup_service.dart';
 import 'core/updates/update_service.dart';
 import 'core/changelog/app_changelog.dart';
+import 'features/music/streamable_music_service.dart';
+import 'features/music/streamable_music_settings.dart';
 
 final appThemeProvider =
     StateProvider<AppThemeKind>((ref) => AppThemeKind.deviceTime);
@@ -69,6 +71,7 @@ Future<void> main(List<String> args) async {
     );
   }
   runApp(const ProviderScope(child: BifrostApp()));
+  unawaited(StreamableMusicService.instance.initialize());
 }
 
 class BifrostApp extends ConsumerStatefulWidget {
@@ -2120,6 +2123,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           ),
           onTap: _chooseSaveLocation,
         ),
+        const SizedBox(height: 8),
+        const StreamableMusicSettingsCard(),
+        const SizedBox(height: 8),
         SwitchListTile(
           value: _backgroundActivity,
           onChanged: _toggleBackground,

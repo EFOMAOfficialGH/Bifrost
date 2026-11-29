@@ -29,6 +29,7 @@ Bifrost is a private, local-network file-sharing app for **Android and Windows**
 - Favorite nearby devices, stored independently from transfer trust
 - Background receiving on Android, on by default with a persistent user preference
 - Dismissible background-receiving notification; turn receiving off in Settings
+- Streamable music from a user-hosted JSON playlist, with playback controls in Settings
 - Transfer progress, speed, and ETA
 - Transfer cancellation and retry handling
 - SHA-256 file verification
@@ -99,6 +100,10 @@ Background receiving is **on by default**. Use **Settings → Background receivi
 Android displays a persistent notification while it is active. Tapping the notification stops background receiving and closes the receiver. Trusted devices can be accepted automatically according to the device's trust setting.
 
 Background activity uses local networking and should be disabled when it is not needed to reduce battery use.
+
+## Streamable music
+
+Open **Settings → Streamable music**, paste a public HTTPS URL to a JSON playlist, save it, and switch on playback. The playlist and tracks stay on your host rather than being bundled into Bifrost. Previous, play/pause, stop, next, and repeat controls are available in Settings. See [the streamable music setup guide](docs/STREAMABLE_MUSIC.md) for the playlist format and step-by-step GitHub Pages hosting instructions.
 
 ## History
 

@@ -2640,6 +2640,120 @@
       "en": "OBB check cancelled. You can continue with APK files only.",
       "ar": "أُلغي التحقق من OBB. يمكنك المتابعة بملفات APK فقط.",
       "context": "App transfer OBB permission fallback"
+    },
+    {
+      "key": "music.title",
+      "en": "Streamable music",
+      "ar": "الموسيقى المتدفقة",
+      "context": "Settings section title"
+    },
+    {
+      "key": "music.description",
+      "en": "Play a playlist hosted online. Music is not bundled with the app.",
+      "ar": "شغّل قائمة تشغيل مستضافة عبر الإنترنت. لا تُضمّن ملفات الموسيقى مع التطبيق.",
+      "context": "Settings section description"
+    },
+    {
+      "key": "music.playlist_url",
+      "en": "Playlist JSON URL",
+      "ar": "رابط قائمة التشغيل JSON",
+      "context": "Settings field label"
+    },
+    {
+      "key": "music.playlist_url_hint",
+      "en": "Paste the public HTTPS link to your playlist.json",
+      "ar": "ألصق رابط HTTPS عام لملف playlist.json",
+      "context": "Settings field hint"
+    },
+    {
+      "key": "music.save_playlist",
+      "en": "Save playlist",
+      "ar": "حفظ قائمة التشغيل",
+      "context": "Settings button"
+    },
+    {
+      "key": "music.play_playlist",
+      "en": "Play playlist",
+      "ar": "تشغيل قائمة التشغيل",
+      "context": "Settings switch"
+    },
+    {
+      "key": "music.loading",
+      "en": "Loading playlist…",
+      "ar": "جارٍ تحميل قائمة التشغيل…",
+      "context": "Playback status"
+    },
+    {
+      "key": "music.streaming",
+      "en": "Streaming",
+      "ar": "يتم البث",
+      "context": "Playback status"
+    },
+    {
+      "key": "music.off",
+      "en": "Off",
+      "ar": "متوقف",
+      "context": "Playback status"
+    },
+    {
+      "key": "music.repeat_playlist",
+      "en": "Repeat playlist",
+      "ar": "تكرار قائمة التشغيل",
+      "context": "Settings switch"
+    },
+    {
+      "key": "music.previous",
+      "en": "Previous track",
+      "ar": "المقطع السابق",
+      "context": "Player control tooltip"
+    },
+    {
+      "key": "music.play",
+      "en": "Play",
+      "ar": "تشغيل",
+      "context": "Player control tooltip"
+    },
+    {
+      "key": "music.pause",
+      "en": "Pause",
+      "ar": "إيقاف مؤقت",
+      "context": "Player control tooltip"
+    },
+    {
+      "key": "music.stop",
+      "en": "Stop",
+      "ar": "إيقاف",
+      "context": "Player control tooltip"
+    },
+    {
+      "key": "music.next",
+      "en": "Next track",
+      "ar": "المقطع التالي",
+      "context": "Player control tooltip"
+    },
+    {
+      "key": "music.no_track",
+      "en": "No track playing",
+      "ar": "لا يوجد مقطع قيد التشغيل",
+      "context": "Player status"
+    },
+    {
+      "key": "music.playlist_saved",
+      "en": "Playlist saved.",
+      "ar": "تم حفظ قائمة التشغيل.",
+      "context": "Save confirmation"
+    },
+    {
+      "key": "music.save_url_first",
+      "en": "Save a playlist URL first.",
+      "ar": "احفظ رابط قائمة التشغيل أولًا.",
+      "context": "Playback error"
+    },
+    {
+      "key": "music.bad_playlist_url",
+      "en": "Playlist URL must be a valid HTTP or HTTPS URL.",
+      "ar": "يجب أن يكون رابط قائمة التشغيل صالحًا ويستخدم HTTP أو HTTPS.",
+      "context": "Validation error"
     }
   ]
 }
