@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
@@ -141,7 +142,6 @@ class StreamableMusicService extends ChangeNotifier {
             .toList(growable: false),
         initialIndex: 0,
         initialPosition: Duration.zero,
-        useLazyPreparation: true,
       );
       _tracks = tracks;
       _enabled = true;
