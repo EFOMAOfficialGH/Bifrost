@@ -1,3 +1,9 @@
+## 1.0.2+55 — Streamable music
+
+- Add hosted JSON playlists for streaming music without bundling audio files with Bifrost.
+- Add Settings playback controls for play/pause, stop, next, previous, and repeating the playlist.
+- Add bilingual settings labels and setup instructions for hosting tracks and a playlist.
+
 ## 1.0.1+54 — Bug fixes
 
 - Correct the “Legacy Theme” spelling throughout the app and release documentation.

@@ -2,9 +2,9 @@
 
 Bifrost is a private, local-network file-sharing app for **Android and Windows**. It transfers files directly between nearby devices without accounts, cloud storage, ads, telemetry, or an internet connection for core transfers.
 
-> **Current version: v1.0.1+54**
+> **Current version: v1.0.2+55**
 >
-> Bifrost 1.0.1 fixes Windows' Open File Location action, preserves original filenames when sharing files from Android's Files app, and corrects the Legacy Theme spelling.
+> Bifrost 1.0.2 adds streamable music from a user-hosted playlist, with playback controls in Settings.
 
 ## Highlights
 
@@ -201,21 +201,21 @@ They build and publish releases automatically.
 The workflows read the version from `pubspec.yaml`:
 
 ```yaml
-version: 1.0.1+54
+version: 1.0.2+55
 ```
 
 When the versioned source is pushed to `main`, the workflows automatically create or update:
 
 ```text
-Bifrost v1.0.1+54
+Bifrost v1.0.2+55
 ```
 
 The release receives assets similar to:
 
 ```text
-Bifrost-Android-1.0.1+54.apk
-Bifrost-Windows-1.0.1+54.exe
-Bifrost-Windows-1.0.1+54-portable.zip
+Bifrost-Android-1.0.2+55.apk
+Bifrost-Windows-1.0.2+55.exe
+Bifrost-Windows-1.0.2+55-portable.zip
 ```
 
 The Windows workflow builds and uploads its packages first. The Android workflow then downloads those matching packages, embeds the Windows installer into the APK, and publishes the Android APK, Windows installer, and Windows portable ZIP together with the release notes.

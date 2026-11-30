@@ -12,6 +12,14 @@ class AppChangelogEntry {
 
 const appChangelogEntries = <AppChangelogEntry>[
   AppChangelogEntry(
+    version: '1.0.2+55',
+    status: 'Android + Windows release',
+    highlights: [
+      'Added streamable music from a user-hosted playlist with play, pause, stop, next, previous, and repeat controls.',
+      'Added a Settings guide and support for updating the hosted playlist without rebuilding Bifrost.',
+    ],
+  ),
+  AppChangelogEntry(
     version: '1.0.1+54',
     status: 'Android + Windows release',
     highlights: [
