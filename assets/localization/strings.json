@@ -2649,8 +2649,8 @@
     },
     {
       "key": "music.description",
-      "en": "Play a playlist hosted online. Music is not bundled with the app.",
-      "ar": "شغّل قائمة تشغيل مستضافة عبر الإنترنت. لا تُضمّن ملفات الموسيقى مع التطبيق.",
+      "en": "Play the app-curated playlist. Audio streams online and is not bundled with Bifrost.",
+      "ar": "شغّل قائمة التشغيل التي اختارها مالك التطبيق. تُبث الموسيقى عبر الإنترنت ولا تُضمّن مع بايفروست.",
       "context": "Settings section description"
     },
     {
@@ -2676,6 +2676,12 @@
       "en": "Play playlist",
       "ar": "تشغيل قائمة التشغيل",
       "context": "Settings switch"
+    },
+    {
+      "key": "music.playlist_unconfigured",
+      "en": "The curated playlist is not configured in this build.",
+      "ar": "لم يتم إعداد قائمة التشغيل المختارة في هذا الإصدار.",
+      "context": "Playback status"
     },
     {
       "key": "music.loading",

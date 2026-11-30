@@ -71,7 +71,9 @@ jobs:
           storeFile=../bifrost-upload.jks
           EOF
       - name: Build release APK
-        run: flutter build apk --release
+        env:
+          BIFROST_MUSIC_PLAYLIST_URL: ${{ vars.BIFROST_MUSIC_PLAYLIST_URL }}
+        run: flutter build apk --release --dart-define="BIFROST_MUSIC_PLAYLIST_URL=${BIFROST_MUSIC_PLAYLIST_URL}"
       - name: Rename APK with version
         shell: bash
         run: |

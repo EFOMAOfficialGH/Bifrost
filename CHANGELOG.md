@@ -1,3 +1,9 @@
+## 1.0.3+56 — Owner-curated streamable music
+
+- Lock the playlist URL to an app-owner build setting; users can no longer replace it in Settings.
+- Stream audio from a separate public GitHub Pages repository without bundling tracks into Bifrost.
+- Add Android foreground media playback and notification/lock-screen controls, with play/pause, stop, next, previous, and repeat in Settings.
+
 ## 1.0.2+55 — Streamable music
 
 - Add hosted JSON playlists for streaming music without bundling audio files with Bifrost.

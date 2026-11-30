@@ -40,7 +40,9 @@ jobs:
       - name: Run tests
         run: flutter test
       - name: Build Windows release
-        run: flutter build windows --release
+        env:
+          BIFROST_MUSIC_PLAYLIST_URL: ${{ vars.BIFROST_MUSIC_PLAYLIST_URL }}
+        run: flutter build windows --release --dart-define="BIFROST_MUSIC_PLAYLIST_URL=$env:BIFROST_MUSIC_PLAYLIST_URL"
       - name: Create portable zip
         shell: pwsh
         run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath bifrost-windows-portable.zip

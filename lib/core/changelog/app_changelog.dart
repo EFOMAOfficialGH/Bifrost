@@ -12,6 +12,15 @@ class AppChangelogEntry {
 
 const appChangelogEntries = <AppChangelogEntry>[
   AppChangelogEntry(
+    version: '1.0.3+56',
+    status: 'Android + Windows release',
+    highlights: [
+      'Locked the hosted playlist to the app owner so users cannot replace its URL.',
+      'Added Android background playback with notification and lock-screen controls.',
+      'Kept Settings controls for play/pause, stop, next, previous, and repeat.',
+    ],
+  ),
+  AppChangelogEntry(
     version: '1.0.2+55',
     status: 'Android + Windows release',
     highlights: [

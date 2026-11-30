@@ -15,42 +15,21 @@ class StreamableMusicSettingsCard extends StatefulWidget {
 class _StreamableMusicSettingsCardState
     extends State<StreamableMusicSettingsCard> {
   final StreamableMusicService _music = StreamableMusicService.instance;
-  late final TextEditingController _playlistController;
-  bool _urlEdited = false;
 
   @override
   void initState() {
     super.initState();
-    _playlistController = TextEditingController(text: _music.playlistUrl);
     _music.addListener(_onMusicChanged);
   }
 
   @override
   void dispose() {
     _music.removeListener(_onMusicChanged);
-    _playlistController.dispose();
     super.dispose();
   }
 
   void _onMusicChanged() {
-    if (!mounted) return;
-    if (!_urlEdited && _playlistController.text != _music.playlistUrl) {
-      _playlistController.text = _music.playlistUrl;
-    }
-    setState(() {});
-  }
-
-  Future<void> _savePlaylist() async {
-    try {
-      await _music.savePlaylistUrl(_playlistController.text);
-      _urlEdited = false;
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Playlist saved.')),
-      );
-    } catch (error) {
-      _showError(error);
-    }
+    if (mounted) setState(() {});
   }
 
   Future<void> _setPlayback(bool enabled) async {
@@ -92,10 +71,20 @@ class _StreamableMusicSettingsCardState
     final state = _music.player.playerState;
     final canSkip = _music.tracks.length > 1 && !_music.loading;
     final trackLabel = currentTrack == null
-        ? 'No track playing'
+        ? AppLocalizations.translate(context, 'No track playing')
         : currentTrack.artist == null
         ? currentTrack.title
         : '${currentTrack.title} — ${currentTrack.artist}';
+    final playbackSubtitle = _music.loading
+        ? AppLocalizations.translate(context, 'Loading playlist…')
+        : !_music.playlistConfigured
+        ? AppLocalizations.translate(
+            context,
+            'The curated playlist is not configured in this build.',
+          )
+        : _music.enabled
+        ? AppLocalizations.translate(context, 'Streaming')
+        : AppLocalizations.translate(context, 'Off');
 
     return Card(
       child: Padding(
@@ -108,48 +97,17 @@ class _StreamableMusicSettingsCardState
               leading: Icon(Icons.graphic_eq_outlined),
               title: Text('Streamable music'),
               subtitle: Text(
-                'Play a playlist hosted online. Music is not bundled with the app.',
+                'Play the app-curated playlist. Audio streams online and is not bundled with Bifrost.',
               ),
             ),
-            TextField(
-              controller: _playlistController,
-              keyboardType: TextInputType.url,
-              textDirection: TextDirection.ltr,
-              textInputAction: TextInputAction.done,
-              onSubmitted: (_) => _savePlaylist(),
-              onChanged: (_) => _urlEdited = true,
-              decoration: InputDecoration(
-                labelText: AppLocalizations.translate(context, 'Playlist JSON URL'),
-                hintText: AppLocalizations.translate(
-                  context,
-                  'Paste the public HTTPS link to your playlist.json',
-                ),
-                prefixIcon: const Icon(Icons.link),
-                border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: OutlinedButton.icon(
-                onPressed: _music.loading ? null : _savePlaylist,
-                icon: const Icon(Icons.save_outlined),
-                label: const Text('Save playlist'),
-              ),
-            ),
-            const Divider(height: 24),
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               value: _music.enabled,
-              onChanged: _music.loading ? null : _setPlayback,
+              onChanged: _music.loading || !_music.playlistConfigured
+                  ? null
+                  : _setPlayback,
               title: const Text('Play playlist'),
-              subtitle: Text(
-                _music.loading
-                    ? 'Loading playlist…'
-                    : _music.enabled
-                    ? 'Streaming'
-                    : 'Off',
-              ),
+              subtitle: Text(playbackSubtitle),
               secondary: _music.loading
                   ? const SizedBox(
                       width: 22,
@@ -177,7 +135,10 @@ class _StreamableMusicSettingsCardState
                   ),
                 ),
                 IconButton(
-                  tooltip: AppLocalizations.translate(context, 'Previous track'),
+                  tooltip: AppLocalizations.translate(
+                    context,
+                    'Previous track',
+                  ),
                   onPressed: canSkip ? _music.skipPrevious : null,
                   icon: const Icon(Icons.skip_previous),
                 ),
@@ -186,7 +147,9 @@ class _StreamableMusicSettingsCardState
                     context,
                     state.playing ? 'Pause' : 'Play',
                   ),
-                  onPressed: _music.loading ? null : _togglePlayback,
+                  onPressed: _music.loading || !_music.playlistConfigured
+                      ? null
+                      : _togglePlayback,
                   icon: Icon(state.playing ? Icons.pause : Icons.play_arrow),
                 ),
                 IconButton(

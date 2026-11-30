@@ -3,10 +3,12 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
 import '../../core/storage/app_storage.dart';
+import 'streamable_music_config.dart';
 import 'streamable_music_playlist.dart';
 
 class StreamableMusicService extends ChangeNotifier {
@@ -24,9 +26,9 @@ class StreamableMusicService extends ChangeNotifier {
   static const _maximumPlaylistBytes = 1024 * 1024;
   final AudioPlayer _player = AudioPlayer();
   final HttpClient _httpClient = HttpClient()
-    ..connectionTimeout = const Duration(seconds: 15);
+    ..connectionTimeout = const Duration(seconds: 15)
+    ..userAgent = streamMusicUserAgent;
   List<StreamMusicTrack> _tracks = const [];
-  String _playlistUrl = '';
   String? _error;
   bool _enabled = false;
   bool _repeatAll = false;
@@ -35,11 +37,23 @@ class StreamableMusicService extends ChangeNotifier {
 
   AudioPlayer get player => _player;
   List<StreamMusicTrack> get tracks => List.unmodifiable(_tracks);
-  String get playlistUrl => _playlistUrl;
   String? get error => _error;
   bool get enabled => _enabled;
   bool get repeatAll => _repeatAll;
   bool get loading => _loading;
+  Uri? get playlistUri {
+    final uri = Uri.tryParse(ownerMusicPlaylistUrl.trim());
+    if (uri == null ||
+        !uri.hasAuthority ||
+        !const {'http', 'https'}.contains(uri.scheme.toLowerCase()) ||
+        uri.userInfo.isNotEmpty) {
+      return null;
+    }
+    return uri;
+  }
+
+  bool get playlistConfigured => playlistUri != null;
+
   StreamMusicTrack? get currentTrack {
     final index = _player.currentIndex;
     if (index == null || index < 0 || index >= _tracks.length) return null;
@@ -49,42 +63,20 @@ class StreamableMusicService extends ChangeNotifier {
   Future<void> initialize() async {
     if (_initialized) return;
     _initialized = true;
-    _playlistUrl = await AppStorage.instance.streamMusicPlaylistUrl();
     _enabled = await AppStorage.instance.streamMusicEnabled();
     _repeatAll = await AppStorage.instance.streamMusicRepeatAll();
     await _player.setLoopMode(_repeatAll ? LoopMode.all : LoopMode.off);
-    notifyListeners();
-    if (_enabled && _playlistUrl.isNotEmpty) {
+    if (_enabled && playlistConfigured) {
       try {
         await _loadAndPlay(persistEnabled: false);
       } catch (_) {
         _enabled = false;
         await AppStorage.instance.setStreamMusicEnabled(false);
-        notifyListeners();
       }
     } else if (_enabled) {
       _enabled = false;
       await AppStorage.instance.setStreamMusicEnabled(false);
-      notifyListeners();
     }
-  }
-
-  Future<void> savePlaylistUrl(String value) async {
-    final normalized = value.trim();
-    if (normalized.isNotEmpty) {
-      final uri = Uri.tryParse(normalized);
-      if (uri == null || !uri.hasAuthority ||
-          !const {'http', 'https'}.contains(uri.scheme.toLowerCase()) ||
-          uri.userInfo.isNotEmpty) {
-        throw const FormatException(
-          'Playlist URL must be a valid HTTP or HTTPS URL.',
-        );
-      }
-    }
-    if (_enabled) await setEnabled(false);
-    _playlistUrl = normalized;
-    _error = null;
-    await AppStorage.instance.setStreamMusicPlaylistUrl(normalized);
     notifyListeners();
   }
 
@@ -100,29 +92,38 @@ class StreamableMusicService extends ChangeNotifier {
       }
       return;
     }
-    if (_playlistUrl.trim().isEmpty) {
-      throw StateError('Save a playlist URL first.');
+    if (!playlistConfigured) {
+      throw StateError(
+        'The curated playlist is not configured for this build.',
+      );
     }
     await _loadAndPlay(persistEnabled: true);
   }
 
   Future<void> _loadAndPlay({required bool persistEnabled}) async {
+    final sourceUri = playlistUri;
+    if (sourceUri == null) {
+      throw StateError(
+        'The curated playlist is not configured for this build.',
+      );
+    }
     _loading = true;
     _error = null;
     notifyListeners();
     try {
-      final playlistUri = Uri.parse(_playlistUrl);
-      final request = await _httpClient.getUrl(playlistUri).timeout(
-        const Duration(seconds: 20),
-      );
-      request.headers.set(HttpHeaders.acceptHeader, 'application/json');
+      final request = await _httpClient
+          .getUrl(sourceUri)
+          .timeout(const Duration(seconds: 20));
+      request.headers
+        ..set(HttpHeaders.acceptHeader, 'application/json')
+        ..set(HttpHeaders.userAgentHeader, streamMusicUserAgent);
       final response = await request.close().timeout(
         const Duration(seconds: 20),
       );
       if (response.statusCode < 200 || response.statusCode >= 300) {
         throw HttpException(
           'Playlist server returned HTTP ${response.statusCode}.',
-          uri: playlistUri,
+          uri: sourceUri,
         );
       }
       final bytes = BytesBuilder(copy: false);
@@ -134,11 +135,25 @@ class StreamableMusicService extends ChangeNotifier {
         }
         bytes.add(chunk);
       }
-      final tracks = StreamMusicTrack.decode(utf8.decode(bytes.takeBytes()));
+      final tracks = StreamMusicTrack.decode(
+        utf8.decode(bytes.takeBytes()),
+        baseUri: sourceUri,
+      );
       await _player.setLoopMode(_repeatAll ? LoopMode.all : LoopMode.off);
       await _player.setAudioSources(
         tracks
-            .map((track) => AudioSource.uri(track.url))
+            .map(
+              (track) => AudioSource.uri(
+                track.url,
+                headers: const {'User-Agent': streamMusicUserAgent},
+                tag: MediaItem(
+                  id: track.url.toString(),
+                  title: track.title,
+                  artist: track.artist,
+                  album: 'Bifrost curated playlist',
+                ),
+              ),
+            )
             .toList(growable: false),
         initialIndex: 0,
         initialPosition: Duration.zero,

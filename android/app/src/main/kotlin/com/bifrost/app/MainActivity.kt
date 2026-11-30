@@ -5,13 +5,13 @@ import android.database.Cursor
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.core.content.FileProvider
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import java.util.UUID
 
-class MainActivity : FlutterActivity() {
+class MainActivity : AudioServiceActivity() {
     private val sharedFiles = mutableListOf<String>()
     private lateinit var shareChannel: MethodChannel
     private lateinit var appTransferPlugin: AppTransferPlugin
