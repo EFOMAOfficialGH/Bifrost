@@ -2642,6 +2642,162 @@
       "context": "App transfer OBB permission fallback"
     },
     {
+      "key": "text_share.title",
+      "en": "Share text",
+      "ar": "مشاركة نص",
+      "context": "Settings action and sender dialog title"
+    },
+    {
+      "key": "text_share.settings_description",
+      "en": "Send text to a nearby Bifrost device.",
+      "ar": "أرسل نصًا إلى جهاز بايفروست قريب.",
+      "context": "Settings action description"
+    },
+    {
+      "key": "text_share.text_label",
+      "en": "Text to share",
+      "ar": "النص المراد مشاركته",
+      "context": "Sender text field"
+    },
+    {
+      "key": "text_share.text_hint",
+      "en": "Type your text here",
+      "ar": "اكتب النص هنا",
+      "context": "Sender text field hint"
+    },
+    {
+      "key": "text_share.select_device",
+      "en": "Send to a nearby device",
+      "ar": "إرسال إلى جهاز قريب",
+      "context": "Nearby recipient list heading"
+    },
+    {
+      "key": "text_share.refresh_devices",
+      "en": "Refresh devices",
+      "ar": "تحديث الأجهزة",
+      "context": "Nearby recipient refresh button"
+    },
+    {
+      "key": "text_share.no_devices",
+      "en": "No nearby Bifrost devices found. Connect both devices to the same local network, then refresh.",
+      "ar": "لم يتم العثور على أجهزة بايفروست قريبة. وصّل الجهازين بالشبكة المحلية نفسها، ثم حدّث البحث.",
+      "context": "No-recipient state"
+    },
+    {
+      "key": "text_share.security_notice",
+      "en": "Both devices must be on the same local network. Text is sent without end-to-end encryption.",
+      "ar": "يجب أن يكون الجهازان على الشبكة المحلية نفسها. يُرسل النص دون تشفير تام بين الطرفين.",
+      "context": "Local transport and security notice"
+    },
+    {
+      "key": "text_share.discovery_error",
+      "en": "Could not search for nearby devices. Check your network and try again.",
+      "ar": "تعذّر البحث عن أجهزة قريبة. تحقق من الشبكة وحاول مرة أخرى.",
+      "context": "Device discovery error"
+    },
+    {
+      "key": "text_share.peer_update_required",
+      "en": "The selected device needs a Bifrost update before it can receive text.",
+      "ar": "يحتاج الجهاز المحدد إلى تحديث بايفروست قبل أن يتمكن من استقبال النص.",
+      "context": "Older peer compatibility error"
+    },
+    {
+      "key": "text_share.peer_unreachable",
+      "en": "Could not reach that device. Keep both devices on the same local network and Bifrost running.",
+      "ar": "تعذّر الاتصال بذلك الجهاز. أبقِ الجهازين على الشبكة المحلية نفسها وشغّل بايفروست عليهما.",
+      "context": "Peer connection error"
+    },
+    {
+      "key": "text_share.timeout_error",
+      "en": "Sending timed out. Check the other device and try again.",
+      "ar": "انتهت مهلة الإرسال. تحقق من الجهاز الآخر وحاول مرة أخرى.",
+      "context": "Text send timeout"
+    },
+    {
+      "key": "text_share.send_error",
+      "en": "Text could not be sent. Please try again.",
+      "ar": "تعذّر إرسال النص. حاول مرة أخرى.",
+      "context": "Generic text-send error"
+    },
+    {
+      "key": "text_share.sending",
+      "en": "Sending…",
+      "ar": "جارٍ الإرسال…",
+      "context": "Send button progress state"
+    },
+    {
+      "key": "text_share.send",
+      "en": "Send",
+      "ar": "إرسال",
+      "context": "Send button"
+    },
+    {
+      "key": "text_share.sent",
+      "en": "Text sent.",
+      "ar": "تم إرسال النص.",
+      "context": "Send confirmation"
+    },
+    {
+      "key": "text_share.received_title",
+      "en": "Text Received",
+      "ar": "تم استلام النص",
+      "context": "Incoming text dialog title"
+    },
+    {
+      "key": "text_share.from_device",
+      "en": "From {device}",
+      "ar": "من {device}",
+      "context": "Incoming sender label"
+    },
+    {
+      "key": "text_share.received_instructions",
+      "en": "Edit the text if needed, then copy it.",
+      "ar": "حرّر النص إذا لزم الأمر، ثم انسخه.",
+      "context": "Incoming text dialog instructions"
+    },
+    {
+      "key": "text_share.received_text",
+      "en": "Received text",
+      "ar": "النص المستلم",
+      "context": "Incoming text field"
+    },
+    {
+      "key": "text_share.copied",
+      "en": "Copied to clipboard.",
+      "ar": "تم نسخ النص.",
+      "context": "Clipboard confirmation"
+    },
+    {
+      "key": "text_share.copy",
+      "en": "Copy",
+      "ar": "نسخ",
+      "context": "Copy to clipboard action"
+    },
+    {
+      "key": "text_share.byte_count",
+      "en": "{count} / 65536 bytes",
+      "ar": "{count} / ٦٥٥٣٦ بايت",
+      "context": "UTF-8 size counter"
+    },
+    {
+      "key": "changelog.text_share_send",
+      "en": "Added Share Text to send text to nearby Bifrost devices over the local network.",
+      "ar": "أُضيفت ميزة مشاركة النص لإرسال النصوص إلى أجهزة بايفروست القريبة عبر الشبكة المحلية.",
+      "context": "Version 1.0.4 release highlight"
+    },
+    {
+      "key": "changelog.text_share_receive",
+      "en": "Added an editable Text Received dialog with copy-to-clipboard support.",
+      "ar": "أُضيفت نافذة قابلة للتحرير للنص المستلم مع إمكانية نسخه إلى الحافظة.",
+      "context": "Version 1.0.4 release highlight"
+    },
+    {
+      "key": "changelog.text_share_security",
+      "en": "Text sharing is limited to 64 KiB and is not end-to-end encrypted.",
+      "ar": "تقتصر مشاركة النص على ٦٤ كيلوبايت ولا تستخدم تشفيرًا تامًا بين الطرفين.",
+      "context": "Version 1.0.4 release highlight"
+    },
+    {
       "key": "music.title",
       "en": "Streamable music",
       "ar": "الموسيقى المتدفقة",

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'bifrost_server.dart';
 import 'offer_broker.dart';
+import 'text_message_broker.dart';
 import '../localization/app_localizations.dart';
 import '../notifications/transfer_notifications.dart';
 import '../storage/app_storage.dart';
@@ -70,6 +71,13 @@ class BifrostDeviceRuntime {
           return true;
         }
         return BifrostOfferBroker.instance.request(offer, senderId, senderName);
+      },
+      onTextReceived: (text, senderId, senderName) async {
+        BifrostTextMessageBroker.instance.receive(
+          text: text,
+          senderDeviceId: senderId,
+          senderDeviceName: senderName,
+        );
       },
       onFileProgress: (file, received, total, transferId) {
         if (!AppStorage.instance.activeTransfers.any(

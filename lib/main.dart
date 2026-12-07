@@ -31,6 +31,7 @@ import 'core/updates/update_service.dart';
 import 'core/changelog/app_changelog.dart';
 import 'features/music/streamable_music_service.dart';
 import 'features/music/streamable_music_settings.dart';
+import 'features/text_share/share_text_dialog.dart';
 
 final appThemeProvider = StateProvider<AppThemeKind>(
   (ref) => AppThemeKind.deviceTime,
@@ -44,7 +45,7 @@ final customThemeColorProvider = StateProvider<Color>(
   (ref) => const Color(0xFF3154B8),
 );
 final textColorProvider = StateProvider<Color?>((ref) => null);
-const bifrostVersion = '1.0.3+56';
+const bifrostVersion = '1.0.4+57';
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -2078,6 +2079,17 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     }
   }
 
+  Future<void> _shareText() async {
+    final sent = await showDialog<bool>(
+      context: context,
+      builder: (_) => const ShareTextDialog(),
+    );
+    if (sent == true && mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Text sent.')));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -2134,6 +2146,18 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         ),
         const SizedBox(height: 8),
         const StreamableMusicSettingsCard(),
+        const SizedBox(height: 8),
+        ListTile(
+          leading: const Icon(Icons.textsms_outlined),
+          title: const Text('Share text'),
+          subtitle: const Text('Send text to a nearby Bifrost device.'),
+          trailing: Icon(
+            Directionality.of(context) == TextDirection.rtl
+                ? Icons.chevron_left
+                : Icons.chevron_right,
+          ),
+          onTap: _shareText,
+        ),
         const SizedBox(height: 8),
         SwitchListTile(
           value: _backgroundActivity,

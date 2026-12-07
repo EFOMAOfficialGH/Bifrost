@@ -156,6 +156,42 @@ class BifrostClient {
     );
   }
 
+  Future<void> sendText({
+    required Uri server,
+    required String text,
+    required String senderDeviceId,
+    required String senderDeviceName,
+  }) async {
+    if (text.trim().isEmpty) throw ArgumentError('Text message is empty');
+    final textBytes = utf8.encode(text);
+    if (textBytes.length > maxBifrostTextBytes) {
+      throw ArgumentError.value(
+        textBytes.length,
+        'text',
+        'Text exceeds the 64 KiB message limit',
+      );
+    }
+    final payload = utf8.encode(jsonEncode({'text': text}));
+    final request = await _http
+        .postUrl(server.replace(path: '/bifrost/v1/text'))
+        .timeout(const Duration(seconds: 10));
+    request.headers.contentType = ContentType.json;
+    request.headers.set('X-Bifrost-Device-Id', senderDeviceId);
+    request.headers.set('X-Bifrost-Device-Name', senderDeviceName);
+    request.contentLength = payload.length;
+    request.add(payload);
+    final response = await request.close().timeout(const Duration(seconds: 15));
+    final responseBody = await utf8.decoder.bind(response).join();
+    if (response.statusCode == 404) {
+      throw UnsupportedError(
+        'The selected device does not support text sharing yet.',
+      );
+    }
+    if (response.statusCode != 202) {
+      throw StateError('Text send failed: $responseBody');
+    }
+  }
+
   Future<bool> _supportsChunkedResume(Uri server) async {
     try {
       final request = await _http.getUrl(

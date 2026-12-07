@@ -49,6 +49,75 @@ void main() {
     );
   });
 
+  test(
+    'sends text between Bifrost peers with bounded UTF-8 payloads',
+    () async {
+      final root = await Directory.systemTemp.createTemp('bifrost-text-test-');
+      String? receivedText;
+      String? receivedSenderId;
+      String? receivedSenderName;
+      final server = BifrostServer(
+        saveDirectory: Directory('${root.path}/received'),
+        onTextReceived: (text, senderId, senderName) async {
+          receivedText = text;
+          receivedSenderId = senderId;
+          receivedSenderName = senderName;
+        },
+      );
+      final client = BifrostClient();
+      final rawClient = HttpClient();
+      try {
+        await server.start();
+        const text = 'A note with multiple lines.\nمرحبا، 🌌';
+        await client.sendText(
+          server: Uri.parse(server.address),
+          text: text,
+          senderDeviceId: 'sender-1',
+          senderDeviceName: 'Sender phone',
+        );
+        expect(receivedText, text);
+        expect(receivedSenderId, 'sender-1');
+        expect(receivedSenderName, 'Sender phone');
+
+        final deviceRequest = await rawClient.getUrl(
+          Uri.parse('${server.address}/bifrost/v1/device'),
+        );
+        final deviceResponse = await deviceRequest.close();
+        final deviceInfo = jsonDecode(
+          await utf8.decoder.bind(deviceResponse).join(),
+        ) as Map<String, dynamic>;
+        expect(deviceInfo['capabilities'], contains('text-share-v1'));
+
+        await expectLater(
+          client.sendText(
+            server: Uri.parse(server.address),
+            text: 'x' * (maxBifrostTextBytes + 1),
+            senderDeviceId: 'sender-1',
+            senderDeviceName: 'Sender phone',
+          ),
+          throwsArgumentError,
+        );
+
+        final oversizedRequest = await rawClient.postUrl(
+          Uri.parse('${server.address}/bifrost/v1/text'),
+        );
+        oversizedRequest.headers.contentType = ContentType.json;
+        oversizedRequest.write(
+          jsonEncode({'text': 'x' * (maxBifrostTextBytes + 1)}),
+        );
+        final oversizedResponse = await oversizedRequest.close();
+        expect(oversizedResponse.statusCode, 413);
+        await oversizedResponse.drain<void>();
+        expect(receivedText, text);
+      } finally {
+        rawClient.close(force: true);
+        client.close();
+        await server.close();
+        await root.delete(recursive: true);
+      }
+    },
+  );
+
   test('streams and verifies a file larger than 200 MiB', () async {
     final root = await Directory.systemTemp.createTemp('bifrost-large-test-');
     const size = 201 * 1024 * 1024 + 17;

@@ -12,6 +12,15 @@ class AppChangelogEntry {
 
 const appChangelogEntries = <AppChangelogEntry>[
   AppChangelogEntry(
+    version: '1.0.4+57',
+    status: 'Android + Windows release',
+    highlights: [
+      'Added Share Text to send text to nearby Bifrost devices over the local network.',
+      'Added an editable Text Received dialog with copy-to-clipboard support.',
+      'Text sharing is limited to 64 KiB and is not end-to-end encrypted.',
+    ],
+  ),
+  AppChangelogEntry(
     version: '1.0.3+56',
     status: 'Android + Windows release',
     highlights: [

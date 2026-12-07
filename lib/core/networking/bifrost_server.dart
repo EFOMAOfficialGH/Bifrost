@@ -18,6 +18,7 @@ class BifrostServer {
     this.deviceId = 'local-device',
     this.onOffer,
     this.onOfferWithSender,
+    this.onTextReceived,
     this.onFileProgress,
     this.onFileReceived,
     this.onFileCancelled,
@@ -35,6 +36,12 @@ class BifrostServer {
     String? senderDeviceName,
   )?
   onOfferWithSender;
+  final Future<void> Function(
+    String text,
+    String? senderDeviceId,
+    String? senderDeviceName,
+  )?
+  onTextReceived;
   final void Function(
     BifrostFileOffer file,
     int received,
@@ -116,9 +123,11 @@ class BifrostServer {
           'name': deviceName,
           'deviceType': Platform.isWindows ? 'windows' : 'android',
           'port': port,
-          'capabilities': const ['chunked-resume-v2'],
+          'capabilities': const ['chunked-resume-v2', 'text-share-v1'],
         });
       }
+      if (request.method == 'POST' && path == '/bifrost/v1/text')
+        return await _receiveText(request);
       if (request.method == 'POST' && path == '/bifrost/v1/offers')
         return await _offer(request);
       final cancelMatch = RegExp(
@@ -142,6 +151,45 @@ class BifrostServer {
     } catch (_) {
       _json(request, 400, {'error': 'Request could not be processed'});
     }
+  }
+
+  Future<void> _receiveText(HttpRequest request) async {
+    const maxRequestBytes = maxBifrostTextBytes * 6 + 4096;
+    if (request.contentLength > maxRequestBytes) {
+      return _json(request, 413, {'error': 'Text message is too large'});
+    }
+    if (onTextReceived == null) {
+      return _json(request, 503, {'error': 'Text receiving is unavailable'});
+    }
+
+    final body = BytesBuilder(copy: false);
+    var receivedBytes = 0;
+    await for (final chunk in request) {
+      receivedBytes += chunk.length;
+      if (receivedBytes > maxRequestBytes) {
+        return _json(request, 413, {'error': 'Text message is too large'});
+      }
+      body.add(chunk);
+    }
+
+    final decoded = jsonDecode(utf8.decode(body.takeBytes()));
+    if (decoded is! Map) {
+      return _json(request, 400, {'error': 'Invalid text message'});
+    }
+    final text = Map<String, dynamic>.from(decoded)['text'];
+    if (text is! String || text.trim().isEmpty) {
+      return _json(request, 422, {'error': 'Text message is empty'});
+    }
+    if (utf8.encode(text).length > maxBifrostTextBytes) {
+      return _json(request, 413, {'error': 'Text message is too large'});
+    }
+
+    await onTextReceived!(
+      text,
+      request.headers.value('x-bifrost-device-id'),
+      request.headers.value('x-bifrost-device-name'),
+    );
+    _json(request, 202, {'received': true});
   }
 
   Future<void> _handleResumeRoute(

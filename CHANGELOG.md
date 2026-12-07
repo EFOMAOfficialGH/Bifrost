@@ -1,3 +1,9 @@
+## 1.0.4+57 — Share text with nearby devices
+
+- Add a Settings composer to send up to 64 KiB of UTF-8 text to a nearby Bifrost device over the local network.
+- Show received text in an editable dialog with a Copy action on Android and Windows.
+- Use Bifrost's existing direct local HTTP transport; messages are not end-to-end encrypted.
+
 ## 1.0.3+56 — Owner-curated streamable music
 
 - Lock the playlist URL to an app-owner build setting; users can no longer replace it in Settings.

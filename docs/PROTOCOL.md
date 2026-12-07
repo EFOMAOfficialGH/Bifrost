@@ -9,10 +9,28 @@ Every endpoint starts with `/bifrost/v1`. JSON uses UTF-8 and field names shown 
 `GET /bifrost/v1/device` returns:
 
 ```json
-{"protocolVersion":1,"deviceId":"device-123","name":"Bifrost Phone","deviceType":"android","port":43821}
+{"protocolVersion":1,"deviceId":"device-123","name":"Bifrost Phone","deviceType":"android","port":43821,"capabilities":["chunked-resume-v2","text-share-v1"]}
 ```
 
 The device ID is not a password. Later milestones will add certificate fingerprints and pairing.
+
+## Text sharing
+
+Both devices must be reachable on the same local network. The sender posts a UTF-8 JSON object to `POST /bifrost/v1/text`, with the sender identity in the same headers used by file transfers:
+
+```text
+X-Bifrost-Device-Id: device-123
+X-Bifrost-Device-Name: Bifrost Phone
+Content-Type: application/json
+```
+
+```json
+{"text":"A message to share"}
+```
+
+The text itself may be up to 64 KiB when encoded as UTF-8. An accepted message returns HTTP `202` with `{"received":true}`; the receiver displays a **Text Received** dialog where the recipient can edit the text and copy it to the clipboard. Empty messages are rejected. Devices that support this endpoint advertise the `text-share-v1` capability in their device information.
+
+Text uses the app's existing local HTTP transport. It is not end-to-end encrypted; do not send sensitive text over an untrusted network.
 
 ## Offer and acceptance
 
@@ -47,8 +65,8 @@ A successful file response is HTTP `201` with `{"received":true,"sha256":"..."}`
 
 ## Error codes
 
-`400` means malformed input, `404` means an unknown route or transfer, `409` means declined or conflicting transfer, `413` means a configured size limit was exceeded, and `422` means checksum failure. The body contains a short JSON `error` string safe to show to a user.
+`400` means malformed input, `404` means an unknown route or transfer, `409` means declined or conflicting transfer, `413` means a configured size limit was exceeded, and `422` means invalid message content or checksum failure. The body contains a short JSON `error` string safe to show to a user.
 
 ## Transport and security boundary
 
-The networking API supports both a plain local HTTP server for deterministic automated tests and an HTTPS server when supplied a Dart `SecurityContext` containing a device certificate and private key. Milestone 2 proves streaming and integrity. Certificate generation, persistence, fingerprint pairing, and refusing untrusted certificates are implemented in the security milestone before real-device release.
+The server can bind HTTPS when supplied a Dart `SecurityContext`, but the app's current runtime uses plain HTTP on the local network for file and text transfers. This does not provide end-to-end encryption or authenticated transport. Do not send sensitive text over an untrusted network; certificate provisioning and trusted-device transport security remain future work.

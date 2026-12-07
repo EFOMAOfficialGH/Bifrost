@@ -23,6 +23,33 @@ void main() {
       AppLocalizations.translateFor('ar', 'Repeat playlist'),
       'تكرار قائمة التشغيل',
     );
+    expect(AppLocalizations.translateFor('ar', 'Share text'), 'مشاركة نص');
+    expect(
+      AppLocalizations.translateFor('ar', 'Text Received'),
+      'تم استلام النص',
+    );
+    expect(
+      AppLocalizations.translateFor('ar', 'From Bifrost Phone'),
+      'من Bifrost Phone',
+    );
+    expect(
+      AppLocalizations.translateFor(
+        'ar',
+        'Both devices must be on the same local network. Text is sent without end-to-end encryption.',
+      ),
+      'يجب أن يكون الجهازان على الشبكة المحلية نفسها. يُرسل النص دون تشفير تام بين الطرفين.',
+    );
+    expect(
+      AppLocalizations.translateFor('ar', '123 / 65536 bytes'),
+      '123 / ٦٥٥٣٦ بايت',
+    );
+    expect(
+      AppLocalizations.translateFor(
+        'ar',
+        'Added an editable Text Received dialog with copy-to-clipboard support.',
+      ),
+      'أُضيفت نافذة قابلة للتحرير للنص المستلم مع إمكانية نسخه إلى الحافظة.',
+    );
   });
 
   test('Arabic UI uses RTL language and preserves language-choice labels', () {

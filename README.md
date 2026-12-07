@@ -2,9 +2,9 @@
 
 Bifrost is a private, local-network file-sharing app for **Android and Windows**. It transfers files directly between nearby devices without accounts, cloud storage, ads, telemetry, or an internet connection for core transfers.
 
-> **Current version: v1.0.2+55**
+> **Current version: v1.0.4+57**
 >
-> Bifrost 1.0.2 adds streamable music from a user-hosted playlist, with playback controls in Settings.
+> Bifrost 1.0.4 adds nearby text sharing with an editable received-text dialog and clipboard copying.
 
 ## Highlights
 
@@ -22,6 +22,7 @@ Bifrost is a private, local-network file-sharing app for **Android and Windows**
 - Windows minimize-to-tray with Send files, Check for updates, and Exit actions
 - Windows launch-at-sign-in, minimized to tray by default and configurable in Settings
 - Android installed-app picker defaults to a 3-column grid, with Auto, 4-column, and list-view alternatives
+- Share editable text with nearby Bifrost devices on the same local network
 - Android Share target integration
 - Personal-use Android app export/import, with All/APK/APK & OBB filters and optional OBB confirmation
 - Accept or decline incoming transfers
@@ -201,21 +202,21 @@ They build and publish releases automatically.
 The workflows read the version from `pubspec.yaml`:
 
 ```yaml
-version: 1.0.2+55
+version: 1.0.4+57
 ```
 
 When the versioned source is pushed to `main`, the workflows automatically create or update:
 
 ```text
-Bifrost v1.0.2+55
+Bifrost v1.0.4+57
 ```
 
 The release receives assets similar to:
 
 ```text
-Bifrost-Android-1.0.2+55.apk
-Bifrost-Windows-1.0.2+55.exe
-Bifrost-Windows-1.0.2+55-portable.zip
+Bifrost-Android-1.0.4+57.apk
+Bifrost-Windows-1.0.4+57.exe
+Bifrost-Windows-1.0.4+57-portable.zip
 ```
 
 The Windows workflow builds and uploads its packages first. The Android workflow then downloads those matching packages, embeds the Windows installer into the APK, and publishes the Android APK, Windows installer, and Windows portable ZIP together with the release notes.
