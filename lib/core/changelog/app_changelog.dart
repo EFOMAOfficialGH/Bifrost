@@ -12,6 +12,14 @@ class AppChangelogEntry {
 
 const appChangelogEntries = <AppChangelogEntry>[
   AppChangelogEntry(
+    version: '1.0.5+58',
+    status: 'Android + Windows release',
+    highlights: [
+      'Fixed Android file-sharing launches that could open a separate Bifrost activity.',
+      'Files/Gallery and the launcher now reuse one activity so the transfer session stays available.',
+    ],
+  ),
+  AppChangelogEntry(
     version: '1.0.4+57',
     status: 'Android + Windows release',
     highlights: [

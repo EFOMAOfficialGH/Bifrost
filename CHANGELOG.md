@@ -1,3 +1,9 @@
+## 1.0.5+58 — Android file-share launch fix
+
+- Route Android file-share and launcher intents to the same `MainActivity` across tasks.
+- Prevent duplicate Bifrost activity instances from splitting the active share/transfer session.
+- Add a regression test for the Android single-task share/launcher configuration.
+
 ## 1.0.4+57 — Share text with nearby devices
 
 - Add a Settings composer to send up to 64 KiB of UTF-8 text to a nearby Bifrost device over the local network.
