@@ -1,6 +1,7 @@
-## 1.6.0+59 — Version-only re-release
+## 1.6.0+59 — Android discovery fix
 
-- Re-release the exact Bifrost 1.0 app as version 1.6.0; no features or behavior changed.
+- Acquire and release Android's Wi-Fi multicast lock during LAN discovery so Android can receive peer-discovery packets.
+- Declare the Android multicast-state permission required by that lock; other restored v1.0.0+53 app behavior remains unchanged.
 
 ## 1.0.0+53 — Bifrost 1.0
 

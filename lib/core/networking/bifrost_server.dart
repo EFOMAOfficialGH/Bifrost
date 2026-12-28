@@ -67,7 +67,7 @@ class BifrostServer {
   Future<void> refreshDiscovery() async {
     final server = _server;
     if (server == null) return;
-    _discovery?.close();
+    await _discovery?.close();
     final discovery = BifrostDiscoveryResponder(
       deviceId: deviceId,
       name: deviceName,
@@ -415,7 +415,7 @@ class BifrostServer {
   }
 
   Future<void> close() async {
-    _discovery?.close();
+    await _discovery?.close();
     _discovery = null;
     await _server?.close(force: true);
     _server = null;

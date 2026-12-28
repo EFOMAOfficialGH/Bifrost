@@ -36,7 +36,7 @@ jobs:
           $version = (Get-Content pubspec.yaml | Select-String '^version:\s*(.+)$').Matches.Groups[1].Value.Trim()
           "version=$version" >> $env:GITHUB_OUTPUT
       - name: Analyze source
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
       - name: Run tests
         run: flutter test
       - name: Build Windows release

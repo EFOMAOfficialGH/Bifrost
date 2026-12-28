@@ -2,26 +2,29 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'discovery_multicast_lock.dart';
 import 'discovery.dart';
 
 class BifrostDiscoveryService {
   Future<List<BifrostDevice>> discover({Duration timeout = const Duration(seconds: 3), String? manualHost, int? manualPort, String? localDeviceId}) async {
     if (manualHost != null) return _manual(manualHost, manualPort ?? 43821);
-    final socket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 0);
-    socket.broadcastEnabled = true;
+    final multicastLock = await DiscoveryMulticastLock.acquire();
+    RawDatagramSocket? socket;
     final devices = <String, BifrostDevice>{};
-    final request = utf8.encode(encodeDiscoveryRequest());
-    final broadcasts = await _broadcastAddresses();
-    final multicast = InternetAddress('224.0.0.251');
-    for (var attempt = 0; attempt < 3; attempt++) {
-      for (final broadcast in broadcasts) {
-        socket.send(request, broadcast, bifrostDiscoveryPort);
-      }
-      socket.send(request, multicast, bifrostDiscoveryPort);
-      await Future<void>.delayed(const Duration(milliseconds: 250));
-    }
-    final deadline = DateTime.now().add(timeout);
     try {
+      socket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 0);
+      socket.broadcastEnabled = true;
+      final request = utf8.encode(encodeDiscoveryRequest());
+      final broadcasts = await _broadcastAddresses();
+      final multicast = InternetAddress('224.0.0.251');
+      for (var attempt = 0; attempt < 3; attempt++) {
+        for (final broadcast in broadcasts) {
+          socket.send(request, broadcast, bifrostDiscoveryPort);
+        }
+        socket.send(request, multicast, bifrostDiscoveryPort);
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+      }
+      final deadline = DateTime.now().add(timeout);
       await for (final event in socket.timeout(timeout)) {
         if (event == RawSocketEvent.read) {
           Datagram? datagram;
@@ -41,7 +44,8 @@ class BifrostDiscoveryService {
     } on TimeoutException {
       // A quiet network is a valid result; the UI will offer manual connection.
     } finally {
-      socket.close();
+      socket?.close();
+      await multicastLock?.release();
     }
     return devices.values.toList(growable: false);
   }
@@ -86,31 +90,42 @@ class BifrostDiscoveryResponder {
   final String deviceType;
   final int httpPort;
   RawDatagramSocket? _socket;
+  DiscoveryMulticastLock? _multicastLock;
 
   void updateName(String value) => name = value;
 
   Future<void> start() async {
+    if (_socket != null) return;
+    _multicastLock = await DiscoveryMulticastLock.acquire();
     try {
-      _socket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, bifrostDiscoveryPort, reuseAddress: true);
-      _socket!.broadcastEnabled = true;
-      _socket!.joinMulticast(InternetAddress('224.0.0.251'));
-      _socket!.listen((event) {
+      final socket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, bifrostDiscoveryPort, reuseAddress: true);
+      _socket = socket;
+      socket.broadcastEnabled = true;
+      socket.joinMulticast(InternetAddress('224.0.0.251'));
+      socket.listen((event) {
         if (event != RawSocketEvent.read) return;
         Datagram? packet;
-        while ((packet = _socket!.receive()) != null) {
+        while ((packet = socket.receive()) != null) {
           try {
             final json = jsonDecode(utf8.decode(packet!.data)) as Map<String, dynamic>;
             if (isDiscoveryRequest(json)) {
               final response = utf8.encode(encodeDiscoveryResponse(deviceId: deviceId, name: name, deviceType: deviceType, port: httpPort));
-              _socket!.send(response, packet.address, packet.port);
+              socket.send(response, packet.address, packet.port);
             }
           } catch (_) {}
         }
       });
     } on SocketException {
       // Discovery is optional. The HTTP server and manual IP fallback still work.
+      await close();
     }
   }
 
-  void close() => _socket?.close();
+  Future<void> close() async {
+    _socket?.close();
+    _socket = null;
+    final multicastLock = _multicastLock;
+    _multicastLock = null;
+    await multicastLock?.release();
+  }
 }

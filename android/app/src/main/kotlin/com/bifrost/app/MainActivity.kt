@@ -3,6 +3,7 @@ package com.bifrost.app
 import android.content.Intent
 import android.database.Cursor
 import android.net.Uri
+import android.net.wifi.WifiManager
 import android.provider.OpenableColumns
 import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
@@ -12,8 +13,11 @@ import java.io.File
 
 class MainActivity : FlutterActivity() {
     private val sharedFiles = mutableListOf<String>()
+    private val multicastLockTokens = mutableSetOf<String>()
     private lateinit var shareChannel: MethodChannel
+    private lateinit var discoveryChannel: MethodChannel
     private lateinit var appTransferPlugin: AppTransferPlugin
+    private var multicastLock: WifiManager.MulticastLock? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -33,11 +37,50 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+        discoveryChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "bifrost/discovery")
+        discoveryChannel.setMethodCallHandler { call, result ->
+            val token = call.argument<String>("token")
+            if (token.isNullOrBlank()) {
+                result.error("INVALID_LOCK_TOKEN", "A discovery lock token is required.", null)
+                return@setMethodCallHandler
+            }
+            try {
+                when (call.method) {
+                    "acquireMulticastLock" -> {
+                        if (multicastLockTokens.add(token)) {
+                            val lock = multicastLock ?: (applicationContext.getSystemService(WIFI_SERVICE) as WifiManager)
+                                .createMulticastLock("BifrostDiscovery").also {
+                                    it.setReferenceCounted(false)
+                                    multicastLock = it
+                                }
+                            if (!lock.isHeld) lock.acquire()
+                        }
+                        result.success(null)
+                    }
+                    "releaseMulticastLock" -> {
+                        multicastLockTokens.remove(token)
+                        if (multicastLockTokens.isEmpty()) {
+                            multicastLock?.let { if (it.isHeld) it.release() }
+                            multicastLock = null
+                        }
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            } catch (error: Exception) {
+                if (call.method == "acquireMulticastLock") multicastLockTokens.remove(token)
+                result.error("DISCOVERY_MULTICAST_LOCK_FAILED", error.message, null)
+            }
+        }
         collectSharedFiles(intent)
     }
 
     override fun onDestroy() {
         AppTransferReceiverRegistry.handler = null
+        if (::discoveryChannel.isInitialized) discoveryChannel.setMethodCallHandler(null)
+        multicastLockTokens.clear()
+        multicastLock?.let { if (it.isHeld) it.release() }
+        multicastLock = null
         super.onDestroy()
     }
 

@@ -13,9 +13,10 @@ class AppChangelogEntry {
 const appChangelogEntries = <AppChangelogEntry>[
   AppChangelogEntry(
     version: '1.6.0+59',
-    status: 'Android + Windows re-release',
+    status: 'Android + Windows release',
     highlights: [
-      'Re-released the original Bifrost 1.0 app as version 1.6.0; no features or behavior changed.',
+      'Fixed Android LAN discovery by holding the Wi-Fi multicast lock while looking for and responding to nearby devices.',
+      'The rest of the app is restored to the published v1.0.0+53 source.',
     ],
   ),
   AppChangelogEntry(

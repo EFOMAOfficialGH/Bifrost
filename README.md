@@ -4,11 +4,12 @@ Bifrost is a private, local-network file-sharing app for **Android and Windows**
 
 > **Current version: v1.6.0+59**
 >
-> Bifrost 1.6.0 is a version-only re-release of the original Bifrost 1.0 app; no features or behavior changed.
+> Bifrost 1.6.0 restores the published v1.0.0+53 app source and includes a focused Android Wi-Fi multicast discovery fix.
 
 ## Highlights
 
 - Automatic nearby-device discovery
+- Android Wi-Fi multicast lock held only while discovering/responding to peers
 - Nearby refresh every 3 seconds
 - Android-to-Android transfers
 - Android-to-Windows transfers
