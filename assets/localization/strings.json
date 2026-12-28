@@ -801,7 +801,7 @@
     },
     {
       "key": "whats_new.windows_legacy_theme",
-      "en": "Turn on “Legacy Theme” to restore classic painter themes and Custom Color.",
+      "en": "Turn on “Lagacy Theme” to restore classic painter themes and Custom Color.",
       "ar": "فعّل «المظهر الكلاسيكي» لاستعادة السمات المرسومة وخيار اللون المخصص.",
       "context": "What's New highlight"
     },
@@ -809,24 +809,6 @@
       "key": "whats_new.app_picker_three_columns",
       "en": "Installed-app transfer now opens with a 3-column grid on Android.",
       "ar": "تفتح شاشة نقل التطبيقات المثبتة الآن بعرض شبكي من ثلاثة أعمدة على أندرويد.",
-      "context": "What's New highlight"
-    },
-    {
-      "key": "whats_new.legacy_spelling",
-      "en": "Legacy Theme is now spelled correctly throughout the app.",
-      "ar": "تم تصحيح كتابة اسم «المظهر الكلاسيكي» في التطبيق بالكامل.",
-      "context": "What's New highlight"
-    },
-    {
-      "key": "whats_new.windows_file_location",
-      "en": "Windows Open File Location now opens the folder where the file is saved.",
-      "ar": "يفتح خيار فتح موقع الملف في ويندوز الآن المجلد الذي حُفظ فيه الملف.",
-      "context": "What's New highlight"
-    },
-    {
-      "key": "whats_new.android_original_filenames",
-      "en": "Android sharing keeps the original filename when adding files from Files.",
-      "ar": "يحافظ أندرويد على اسم الملف الأصلي عند إضافته من تطبيق الملفات عبر المشاركة.",
       "context": "What's New highlight"
     },
     {
@@ -885,13 +867,13 @@
     },
     {
       "key": "whats_new.legacy_theme_custom_color",
-      "en": "Turn on “Legacy Theme” for the classic backgrounds and Custom Color option.",
+      "en": "Turn on “Lagacy Theme” for the classic backgrounds and Custom Color option.",
       "ar": "فعّل «المظهر الكلاسيكي» لاستعادة الخلفيات الكلاسيكية وخيار اللون المخصص.",
       "context": "What's New highlight"
     },
     {
       "key": "whats_new.custom_color_disabled",
-      "en": "Custom Color is disabled unless “Legacy Theme” is on.",
+      "en": "Custom Color is disabled unless “Lagacy Theme” is on.",
       "ar": "يكون خيار اللون المخصص معطّلًا ما لم يتم تفعيل «المظهر الكلاسيكي».",
       "context": "What's New highlight"
     },
@@ -987,7 +969,7 @@
     },
     {
       "key": "theme.legacy_theme",
-      "en": "Legacy Theme",
+      "en": "Lagacy Theme",
       "ar": "المظهر الكلاسيكي",
       "context": "Android and Windows switch for restoring classic theme styles"
     },
@@ -999,7 +981,7 @@
     },
     {
       "key": "theme.custom_color_legacy_only",
-      "en": "Available when Legacy Theme is on",
+      "en": "Available when Lagacy Theme is on",
       "ar": "متاح عند تفعيل «المظهر الكلاسيكي»",
       "context": "Disabled Custom Color theme option on Android"
     },
@@ -2640,282 +2622,6 @@
       "en": "OBB check cancelled. You can continue with APK files only.",
       "ar": "أُلغي التحقق من OBB. يمكنك المتابعة بملفات APK فقط.",
       "context": "App transfer OBB permission fallback"
-    },
-    {
-      "key": "text_share.title",
-      "en": "Share text",
-      "ar": "مشاركة نص",
-      "context": "Settings action and sender dialog title"
-    },
-    {
-      "key": "text_share.settings_description",
-      "en": "Send text to a nearby Bifrost device.",
-      "ar": "أرسل نصًا إلى جهاز بايفروست قريب.",
-      "context": "Settings action description"
-    },
-    {
-      "key": "text_share.text_label",
-      "en": "Text to share",
-      "ar": "النص المراد مشاركته",
-      "context": "Sender text field"
-    },
-    {
-      "key": "text_share.text_hint",
-      "en": "Type your text here",
-      "ar": "اكتب النص هنا",
-      "context": "Sender text field hint"
-    },
-    {
-      "key": "text_share.select_device",
-      "en": "Send to a nearby device",
-      "ar": "إرسال إلى جهاز قريب",
-      "context": "Nearby recipient list heading"
-    },
-    {
-      "key": "text_share.refresh_devices",
-      "en": "Refresh devices",
-      "ar": "تحديث الأجهزة",
-      "context": "Nearby recipient refresh button"
-    },
-    {
-      "key": "text_share.no_devices",
-      "en": "No nearby Bifrost devices found. Connect both devices to the same local network, then refresh.",
-      "ar": "لم يتم العثور على أجهزة بايفروست قريبة. وصّل الجهازين بالشبكة المحلية نفسها، ثم حدّث البحث.",
-      "context": "No-recipient state"
-    },
-    {
-      "key": "text_share.security_notice",
-      "en": "Both devices must be on the same local network. Text is sent without end-to-end encryption.",
-      "ar": "يجب أن يكون الجهازان على الشبكة المحلية نفسها. يُرسل النص دون تشفير تام بين الطرفين.",
-      "context": "Local transport and security notice"
-    },
-    {
-      "key": "text_share.discovery_error",
-      "en": "Could not search for nearby devices. Check your network and try again.",
-      "ar": "تعذّر البحث عن أجهزة قريبة. تحقق من الشبكة وحاول مرة أخرى.",
-      "context": "Device discovery error"
-    },
-    {
-      "key": "text_share.peer_update_required",
-      "en": "The selected device needs a Bifrost update before it can receive text.",
-      "ar": "يحتاج الجهاز المحدد إلى تحديث بايفروست قبل أن يتمكن من استقبال النص.",
-      "context": "Older peer compatibility error"
-    },
-    {
-      "key": "text_share.peer_unreachable",
-      "en": "Could not reach that device. Keep both devices on the same local network and Bifrost running.",
-      "ar": "تعذّر الاتصال بذلك الجهاز. أبقِ الجهازين على الشبكة المحلية نفسها وشغّل بايفروست عليهما.",
-      "context": "Peer connection error"
-    },
-    {
-      "key": "text_share.timeout_error",
-      "en": "Sending timed out. Check the other device and try again.",
-      "ar": "انتهت مهلة الإرسال. تحقق من الجهاز الآخر وحاول مرة أخرى.",
-      "context": "Text send timeout"
-    },
-    {
-      "key": "text_share.send_error",
-      "en": "Text could not be sent. Please try again.",
-      "ar": "تعذّر إرسال النص. حاول مرة أخرى.",
-      "context": "Generic text-send error"
-    },
-    {
-      "key": "text_share.sending",
-      "en": "Sending…",
-      "ar": "جارٍ الإرسال…",
-      "context": "Send button progress state"
-    },
-    {
-      "key": "text_share.send",
-      "en": "Send",
-      "ar": "إرسال",
-      "context": "Send button"
-    },
-    {
-      "key": "text_share.sent",
-      "en": "Text sent.",
-      "ar": "تم إرسال النص.",
-      "context": "Send confirmation"
-    },
-    {
-      "key": "text_share.received_title",
-      "en": "Text Received",
-      "ar": "تم استلام النص",
-      "context": "Incoming text dialog title"
-    },
-    {
-      "key": "text_share.from_device",
-      "en": "From {device}",
-      "ar": "من {device}",
-      "context": "Incoming sender label"
-    },
-    {
-      "key": "text_share.received_instructions",
-      "en": "Edit the text if needed, then copy it.",
-      "ar": "حرّر النص إذا لزم الأمر، ثم انسخه.",
-      "context": "Incoming text dialog instructions"
-    },
-    {
-      "key": "text_share.received_text",
-      "en": "Received text",
-      "ar": "النص المستلم",
-      "context": "Incoming text field"
-    },
-    {
-      "key": "text_share.copied",
-      "en": "Copied to clipboard.",
-      "ar": "تم نسخ النص.",
-      "context": "Clipboard confirmation"
-    },
-    {
-      "key": "text_share.copy",
-      "en": "Copy",
-      "ar": "نسخ",
-      "context": "Copy to clipboard action"
-    },
-    {
-      "key": "text_share.byte_count",
-      "en": "{count} / 65536 bytes",
-      "ar": "{count} / ٦٥٥٣٦ بايت",
-      "context": "UTF-8 size counter"
-    },
-    {
-      "key": "changelog.text_share_send",
-      "en": "Added Share Text to send text to nearby Bifrost devices over the local network.",
-      "ar": "أُضيفت ميزة مشاركة النص لإرسال النصوص إلى أجهزة بايفروست القريبة عبر الشبكة المحلية.",
-      "context": "Version 1.0.4 release highlight"
-    },
-    {
-      "key": "changelog.text_share_receive",
-      "en": "Added an editable Text Received dialog with copy-to-clipboard support.",
-      "ar": "أُضيفت نافذة قابلة للتحرير للنص المستلم مع إمكانية نسخه إلى الحافظة.",
-      "context": "Version 1.0.4 release highlight"
-    },
-    {
-      "key": "changelog.text_share_security",
-      "en": "Text sharing is limited to 64 KiB and is not end-to-end encrypted.",
-      "ar": "تقتصر مشاركة النص على ٦٤ كيلوبايت ولا تستخدم تشفيرًا تامًا بين الطرفين.",
-      "context": "Version 1.0.4 release highlight"
-    },
-    {
-      "key": "music.title",
-      "en": "Streamable music",
-      "ar": "الموسيقى المتدفقة",
-      "context": "Settings section title"
-    },
-    {
-      "key": "music.description",
-      "en": "Play the app-curated playlist. Audio streams online and is not bundled with Bifrost.",
-      "ar": "شغّل قائمة التشغيل التي اختارها مالك التطبيق. تُبث الموسيقى عبر الإنترنت ولا تُضمّن مع بايفروست.",
-      "context": "Settings section description"
-    },
-    {
-      "key": "music.playlist_url",
-      "en": "Playlist JSON URL",
-      "ar": "رابط قائمة التشغيل JSON",
-      "context": "Settings field label"
-    },
-    {
-      "key": "music.playlist_url_hint",
-      "en": "Paste the public HTTPS link to your playlist.json",
-      "ar": "ألصق رابط HTTPS عام لملف playlist.json",
-      "context": "Settings field hint"
-    },
-    {
-      "key": "music.save_playlist",
-      "en": "Save playlist",
-      "ar": "حفظ قائمة التشغيل",
-      "context": "Settings button"
-    },
-    {
-      "key": "music.play_playlist",
-      "en": "Play playlist",
-      "ar": "تشغيل قائمة التشغيل",
-      "context": "Settings switch"
-    },
-    {
-      "key": "music.playlist_unconfigured",
-      "en": "The curated playlist is not configured in this build.",
-      "ar": "لم يتم إعداد قائمة التشغيل المختارة في هذا الإصدار.",
-      "context": "Playback status"
-    },
-    {
-      "key": "music.loading",
-      "en": "Loading playlist…",
-      "ar": "جارٍ تحميل قائمة التشغيل…",
-      "context": "Playback status"
-    },
-    {
-      "key": "music.streaming",
-      "en": "Streaming",
-      "ar": "يتم البث",
-      "context": "Playback status"
-    },
-    {
-      "key": "music.off",
-      "en": "Off",
-      "ar": "متوقف",
-      "context": "Playback status"
-    },
-    {
-      "key": "music.repeat_playlist",
-      "en": "Repeat playlist",
-      "ar": "تكرار قائمة التشغيل",
-      "context": "Settings switch"
-    },
-    {
-      "key": "music.previous",
-      "en": "Previous track",
-      "ar": "المقطع السابق",
-      "context": "Player control tooltip"
-    },
-    {
-      "key": "music.play",
-      "en": "Play",
-      "ar": "تشغيل",
-      "context": "Player control tooltip"
-    },
-    {
-      "key": "music.pause",
-      "en": "Pause",
-      "ar": "إيقاف مؤقت",
-      "context": "Player control tooltip"
-    },
-    {
-      "key": "music.stop",
-      "en": "Stop",
-      "ar": "إيقاف",
-      "context": "Player control tooltip"
-    },
-    {
-      "key": "music.next",
-      "en": "Next track",
-      "ar": "المقطع التالي",
-      "context": "Player control tooltip"
-    },
-    {
-      "key": "music.no_track",
-      "en": "No track playing",
-      "ar": "لا يوجد مقطع قيد التشغيل",
-      "context": "Player status"
-    },
-    {
-      "key": "music.playlist_saved",
-      "en": "Playlist saved.",
-      "ar": "تم حفظ قائمة التشغيل.",
-      "context": "Save confirmation"
-    },
-    {
-      "key": "music.save_url_first",
-      "en": "Save a playlist URL first.",
-      "ar": "احفظ رابط قائمة التشغيل أولًا.",
-      "context": "Playback error"
-    },
-    {
-      "key": "music.bad_playlist_url",
-      "en": "Playlist URL must be a valid HTTP or HTTPS URL.",
-      "ar": "يجب أن يكون رابط قائمة التشغيل صالحًا ويستخدم HTTP أو HTTPS.",
-      "context": "Validation error"
     }
   ]
 }

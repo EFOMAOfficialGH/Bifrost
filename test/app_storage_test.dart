@@ -12,13 +12,6 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final storage = AppStorage.instance;
 
-    expect(await storage.streamMusicEnabled(), isFalse);
-    expect(await storage.streamMusicRepeatAll(), isFalse);
-    await storage.setStreamMusicEnabled(true);
-    await storage.setStreamMusicRepeatAll(true);
-    expect(await storage.streamMusicEnabled(), isTrue);
-    expect(await storage.streamMusicRepeatAll(), isTrue);
-
     expect(await storage.themeChoice(), 'deviceTime');
     expect(await storage.legacyTheme(), isFalse);
     await storage.setLegacyTheme(true);

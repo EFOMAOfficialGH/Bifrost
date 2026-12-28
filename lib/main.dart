@@ -9,7 +9,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
-import 'package:just_audio_background/just_audio_background.dart';
 
 import 'features/discovery/nearby_page.dart';
 import 'features/app_transfer/app_transfer_service.dart';
@@ -25,17 +24,12 @@ import 'core/storage/app_storage.dart';
 import 'core/localization/app_localizations.dart';
 import 'core/localization/localized_text.dart';
 import 'core/platform/shared_file_bridge.dart';
-import 'core/platform/windows_file_location.dart';
 import 'core/platform/windows_startup_service.dart';
 import 'core/updates/update_service.dart';
 import 'core/changelog/app_changelog.dart';
-import 'features/music/streamable_music_service.dart';
-import 'features/music/streamable_music_settings.dart';
-import 'features/text_share/share_text_dialog.dart';
 
-final appThemeProvider = StateProvider<AppThemeKind>(
-  (ref) => AppThemeKind.deviceTime,
-);
+final appThemeProvider =
+    StateProvider<AppThemeKind>((ref) => AppThemeKind.deviceTime);
 final legacyThemeProvider = StateProvider<bool>((ref) => false);
 final appLanguageProvider = StateProvider<String>((ref) => 'en');
 final deviceNameProvider = StateProvider<String>(
@@ -45,17 +39,10 @@ final customThemeColorProvider = StateProvider<Color>(
   (ref) => const Color(0xFF3154B8),
 );
 final textColorProvider = StateProvider<Color?>((ref) => null);
-const bifrostVersion = '1.0.5+58';
+const bifrostVersion = '1.6.0+59';
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
-  if (Platform.isAndroid) {
-    await JustAudioBackground.init(
-      androidNotificationChannelId: 'com.bifrost.app.audio',
-      androidNotificationChannelName: 'Bifrost music',
-      androidNotificationOngoing: true,
-    );
-  }
   await AppLocalizations.load();
   try {
     await BifrostUpdateService.instance.cleanupInstalledUpdates(
@@ -81,7 +68,6 @@ Future<void> main(List<String> args) async {
     );
   }
   runApp(const ProviderScope(child: BifrostApp()));
-  unawaited(StreamableMusicService.instance.initialize());
 }
 
 class BifrostApp extends ConsumerStatefulWidget {
@@ -1506,17 +1492,12 @@ class _HistoryPageState extends State<HistoryPage> {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(result.message)));
     } else if (action == 'location' && Platform.isWindows) {
-      final parent = windowsContainingFolder(record.path!);
-      final result = await Process.run('explorer.exe', [parent]);
+      final windowsPath = record.path!.replaceAll('/', '\\');
+      final parent = File(windowsPath).parent.path;
+      await Process.run('explorer.exe', ['/select,$windowsPath']);
       if (mounted)
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              result.exitCode == 0
-                  ? 'Opened file location: $parent'
-                  : 'Could not open file location: $parent',
-            ),
-          ),
+          SnackBar(content: Text('Opened file location: $parent')),
         );
     } else if (action == 'delete') {
       if (record.generatedAppPackage && record.path != null) {
@@ -2079,17 +2060,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     }
   }
 
-  Future<void> _shareText() async {
-    final sent = await showDialog<bool>(
-      context: context,
-      builder: (_) => const ShareTextDialog(),
-    );
-    if (sent == true && mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Text sent.')));
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -2144,21 +2114,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           ),
           onTap: _chooseSaveLocation,
         ),
-        const SizedBox(height: 8),
-        const StreamableMusicSettingsCard(),
-        const SizedBox(height: 8),
-        ListTile(
-          leading: const Icon(Icons.textsms_outlined),
-          title: const Text('Share text'),
-          subtitle: const Text('Send text to a nearby Bifrost device.'),
-          trailing: Icon(
-            Directionality.of(context) == TextDirection.rtl
-                ? Icons.chevron_left
-                : Icons.chevron_right,
-          ),
-          onTap: _shareText,
-        ),
-        const SizedBox(height: 8),
         SwitchListTile(
           value: _backgroundActivity,
           onChanged: _toggleBackground,
@@ -2322,7 +2277,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               const Divider(height: 8),
               SwitchListTile(
                 value: legacyTheme,
-                title: const Text('Legacy Theme'),
+                title: const Text('Lagacy Theme'),
                 subtitle: const Text(
                   'Turn on to restore classic theme styles and enable Custom Color.',
                 ),
@@ -2333,7 +2288,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                         AppThemeKind.day;
                     ref.read(textColorProvider.notifier).state = null;
                     unawaited(
-                      AppStorage.instance.setThemeChoice(AppThemeKind.day.name),
+                      AppStorage.instance.setThemeChoice(
+                        AppThemeKind.day.name,
+                      ),
                     );
                     unawaited(AppStorage.instance.clearTextColor());
                   }
@@ -2381,7 +2338,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         title: Text(kind.label),
         subtitle: Text(
           customUnavailable
-              ? 'Available when Legacy Theme is on'
+              ? 'Available when Lagacy Theme is on'
               : kind.description,
         ),
       ),
@@ -2639,13 +2596,10 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 'Windows now uses the new full-screen Day, Sunset, and Night artwork themes.',
               ),
               _WhatsNewItem(
-                'Legacy Theme is now spelled correctly throughout the app.',
+                'Turn on “Lagacy Theme” to restore classic painter themes and Custom Color.',
               ),
               _WhatsNewItem(
-                'Windows Open File Location now opens the folder where the file is saved.',
-              ),
-              _WhatsNewItem(
-                'Android sharing keeps the original filename when adding files from Files.',
+                'Installed-app transfer now opens with a 3-column grid on Android.',
               ),
             ],
           ),
@@ -2668,18 +2622,16 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         builder: (dialogContext) => StatefulBuilder(
           builder: (dialogContext, setDialogState) {
             final query = searchController.text.trim().toLowerCase();
-            final visibleEntries = appChangelogEntries
-                .where((entry) {
-                  if (query.isEmpty ||
-                      entry.version.toLowerCase().contains(query) ||
-                      entry.status.toLowerCase().contains(query)) {
-                    return true;
-                  }
-                  return entry.highlights.any(
-                    (highlight) => highlight.toLowerCase().contains(query),
-                  );
-                })
-                .toList(growable: false);
+            final visibleEntries = appChangelogEntries.where((entry) {
+              if (query.isEmpty ||
+                  entry.version.toLowerCase().contains(query) ||
+                  entry.status.toLowerCase().contains(query)) {
+                return true;
+              }
+              return entry.highlights.any(
+                (highlight) => highlight.toLowerCase().contains(query),
+              );
+            }).toList(growable: false);
 
             return AlertDialog(
               title: const Text('Changelog'),
@@ -2728,12 +2680,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                                       ),
                                     ),
                                     subtitle: Text(entry.status),
-                                    childrenPadding: const EdgeInsets.fromLTRB(
-                                      16,
-                                      0,
-                                      16,
-                                      14,
-                                    ),
+                                    childrenPadding:
+                                        const EdgeInsets.fromLTRB(16, 0, 16, 14),
                                     children: [
                                       for (final highlight in entry.highlights)
                                         Padding(
@@ -2751,9 +2699,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                                                 child: Icon(
                                                   Icons.circle,
                                                   size: 7,
-                                                  color: Theme.of(dialogContext)
-                                                      .colorScheme
-                                                      .primary,
+                                                  color: Theme.of(
+                                                    dialogContext,
+                                                  ).colorScheme.primary,
                                                 ),
                                               ),
                                               const SizedBox(width: 10),

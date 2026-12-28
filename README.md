@@ -2,9 +2,9 @@
 
 Bifrost is a private, local-network file-sharing app for **Android and Windows**. It transfers files directly between nearby devices without accounts, cloud storage, ads, telemetry, or an internet connection for core transfers.
 
-> **Current version: v1.0.5+58**
+> **Current version: v1.6.0+59**
 >
-> Bifrost 1.0.5 fixes Android file-share launches so Files/Gallery and the app launcher reuse one Bifrost activity instead of splitting the transfer session.
+> Bifrost 1.6.0 is a version-only re-release of the original Bifrost 1.0 app; no features or behavior changed.
 
 ## Highlights
 
@@ -22,7 +22,6 @@ Bifrost is a private, local-network file-sharing app for **Android and Windows**
 - Windows minimize-to-tray with Send files, Check for updates, and Exit actions
 - Windows launch-at-sign-in, minimized to tray by default and configurable in Settings
 - Android installed-app picker defaults to a 3-column grid, with Auto, 4-column, and list-view alternatives
-- Share editable text with nearby Bifrost devices on the same local network
 - Android Share target integration
 - Personal-use Android app export/import, with All/APK/APK & OBB filters and optional OBB confirmation
 - Accept or decline incoming transfers
@@ -30,7 +29,6 @@ Bifrost is a private, local-network file-sharing app for **Android and Windows**
 - Favorite nearby devices, stored independently from transfer trust
 - Background receiving on Android, on by default with a persistent user preference
 - Dismissible background-receiving notification; turn receiving off in Settings
-- Streamable music from a user-hosted JSON playlist, with playback controls in Settings
 - Transfer progress, speed, and ETA
 - Transfer cancellation and retry handling
 - SHA-256 file verification
@@ -102,10 +100,6 @@ Android displays a persistent notification while it is active. Tapping the notif
 
 Background activity uses local networking and should be disabled when it is not needed to reduce battery use.
 
-## Streamable music
-
-Open **Settings → Streamable music**, paste a public HTTPS URL to a JSON playlist, save it, and switch on playback. The playlist and tracks stay on your host rather than being bundled into Bifrost. Previous, play/pause, stop, next, and repeat controls are available in Settings. See [the streamable music setup guide](docs/STREAMABLE_MUSIC.md) for the playlist format and step-by-step GitHub Pages hosting instructions.
-
 ## History
 
 The History tab records completed, failed, cancelled, interrupted, and active transfers. Search by filename, device, or date, and filter by file type or time period. Interrupted outgoing transfers can be retried/resumed; completed outgoing items can be sent again after confirmation. The list includes:
@@ -130,7 +124,7 @@ Bifrost includes these theme options:
 - **Use Device Time** — switches between the illustrated themes based on the clock
 - **Custom Color** — creates a coordinated atmosphere from a selected color
 
-Day, Sunset, and Night use full-screen illustrated backgrounds on Android and Windows; each platform uses artwork sized for its screen orientation. Sunset uses dark menus with white text in the new artwork themes. Select **Legacy Theme** in the theme chooser to restore the classic painter-based appearance and re-enable Custom Color.
+Day, Sunset, and Night use full-screen illustrated backgrounds on Android and Windows; each platform uses artwork sized for its screen orientation. Sunset uses dark menus with white text in the new artwork themes. Select **Lagacy Theme** in the theme chooser to restore the classic painter-based appearance and re-enable Custom Color.
 
 Text color can be configured independently in Settings. The splash screen uses the Bifrost branding, Mistical Spring title font, Helvetica-style subtitle, and warm yellow glow.
 
@@ -202,21 +196,21 @@ They build and publish releases automatically.
 The workflows read the version from `pubspec.yaml`:
 
 ```yaml
-version: 1.0.5+58
+version: 1.6.0+59
 ```
 
 When the versioned source is pushed to `main`, the workflows automatically create or update:
 
 ```text
-Bifrost v1.0.5+58
+Bifrost v1.6.0+59
 ```
 
 The release receives assets similar to:
 
 ```text
-Bifrost-Android-1.0.5+58.apk
-Bifrost-Windows-1.0.5+58.exe
-Bifrost-Windows-1.0.5+58-portable.zip
+Bifrost-Android-1.6.0+59.apk
+Bifrost-Windows-1.6.0+59.exe
+Bifrost-Windows-1.6.0+59-portable.zip
 ```
 
 The Windows workflow builds and uploads its packages first. The Android workflow then downloads those matching packages, embeds the Windows installer into the APK, and publishes the Android APK, Windows installer, and Windows portable ZIP together with the release notes.

@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 const bifrostProtocolVersion = 1;
-const maxBifrostTextBytes = 64 * 1024;
 
 class BifrostFileOffer {
   const BifrostFileOffer({

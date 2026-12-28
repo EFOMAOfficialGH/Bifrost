@@ -197,14 +197,6 @@ class AppStorage {
       (await _preferences).getBool('automaticUpdateChecks') ?? true;
   Future<void> setAutomaticUpdateChecks(bool enabled) async =>
       (await _preferences).setBool('automaticUpdateChecks', enabled);
-  Future<bool> streamMusicEnabled() async =>
-      (await _preferences).getBool('streamMusicEnabled') ?? false;
-  Future<void> setStreamMusicEnabled(bool enabled) async =>
-      (await _preferences).setBool('streamMusicEnabled', enabled);
-  Future<bool> streamMusicRepeatAll() async =>
-      (await _preferences).getBool('streamMusicRepeatAll') ?? false;
-  Future<void> setStreamMusicRepeatAll(bool enabled) async =>
-      (await _preferences).setBool('streamMusicRepeatAll', enabled);
   Future<String> themeChoice() async =>
       (await _preferences).getString('themeChoice') ?? 'deviceTime';
   Future<void> setThemeChoice(String choice) async =>

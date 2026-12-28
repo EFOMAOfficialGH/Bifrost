@@ -12,46 +12,10 @@ class AppChangelogEntry {
 
 const appChangelogEntries = <AppChangelogEntry>[
   AppChangelogEntry(
-    version: '1.0.5+58',
-    status: 'Android + Windows release',
+    version: '1.6.0+59',
+    status: 'Android + Windows re-release',
     highlights: [
-      'Fixed Android file-sharing launches that could open a separate Bifrost activity.',
-      'Files/Gallery and the launcher now reuse one activity so the transfer session stays available.',
-    ],
-  ),
-  AppChangelogEntry(
-    version: '1.0.4+57',
-    status: 'Android + Windows release',
-    highlights: [
-      'Added Share Text to send text to nearby Bifrost devices over the local network.',
-      'Added an editable Text Received dialog with copy-to-clipboard support.',
-      'Text sharing is limited to 64 KiB and is not end-to-end encrypted.',
-    ],
-  ),
-  AppChangelogEntry(
-    version: '1.0.3+56',
-    status: 'Android + Windows release',
-    highlights: [
-      'Locked the hosted playlist to the app owner so users cannot replace its URL.',
-      'Added Android background playback with notification and lock-screen controls.',
-      'Kept Settings controls for play/pause, stop, next, previous, and repeat.',
-    ],
-  ),
-  AppChangelogEntry(
-    version: '1.0.2+55',
-    status: 'Android + Windows release',
-    highlights: [
-      'Added streamable music from a user-hosted playlist with play, pause, stop, next, previous, and repeat controls.',
-      'Added a Settings guide and support for updating the hosted playlist without rebuilding Bifrost.',
-    ],
-  ),
-  AppChangelogEntry(
-    version: '1.0.1+54',
-    status: 'Android + Windows release',
-    highlights: [
-      'Corrected the Legacy Theme spelling throughout the app.',
-      'Fixed Windows Open File Location to open the folder containing the saved file.',
-      'Preserved original filenames when files are shared to Bifrost on Android.',
+      'Re-released the original Bifrost 1.0 app as version 1.6.0; no features or behavior changed.',
     ],
   ),
   AppChangelogEntry(

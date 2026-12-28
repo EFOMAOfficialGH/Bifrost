@@ -1,7 +1,7 @@
 name: bifrost
-description: "Bifrost — local-network file sharing for Android and Windows."
+description: "Bifrost — local-network file-sharing app for Android and Windows."
 publish_to: 'none'
-version: 1.0.5+58
+version: 1.6.0+59
 
 environment:
   sdk: ^3.13.5
@@ -21,10 +21,6 @@ dependencies:
   open_filex: ^4.7.0
   flutter_colorpicker: ^1.1.0
   path_provider: ^2.1.5
-  audio_service: ^0.18.18
-  just_audio: ^0.10.6
-  just_audio_background: ^0.0.1-beta.17
-  just_audio_windows: ^0.2.3
 
 dev_dependencies:
   flutter_test:
