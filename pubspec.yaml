@@ -1,7 +1,7 @@
 name: bifrost
 description: "Bifrost — local-network file-sharing app for Android and Windows."
 publish_to: 'none'
-version: 1.6.0+59
+version: 1.6.0+60
 
 environment:
   sdk: ^3.13.5

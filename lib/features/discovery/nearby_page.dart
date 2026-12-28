@@ -141,11 +141,14 @@ class _NearbyPageState extends State<NearbyPage> {
       _searching = true;
       _error = null;
     });
+    var stage = 'starting the local receiver';
     try {
       await BifrostDeviceRuntime.instance.ensureStarted();
+      stage = 'opening the discovery socket';
       final devices = await _service.discover(
         localDeviceId: BifrostDeviceRuntime.instance.deviceId,
       );
+      stage = 'loading saved favorites';
       final favorites = await AppStorage.instance.favoriteDeviceIds();
       if (mounted)
         setState(() {
@@ -153,11 +156,11 @@ class _NearbyPageState extends State<NearbyPage> {
           _devices = _sortDevices(devices);
           _searching = false;
         });
-    } catch (_) {
+    } catch (error) {
       if (mounted)
         setState(() {
           _searching = false;
-          _error = 'Discovery could not start. Check your network or run connection diagnostics.';
+          _error = 'Discovery failed while $stage.\n$error';
         });
     }
   }

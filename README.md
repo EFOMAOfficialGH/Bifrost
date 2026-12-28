@@ -2,9 +2,9 @@
 
 Bifrost is a private, local-network file-sharing app for **Android and Windows**. It transfers files directly between nearby devices without accounts, cloud storage, ads, telemetry, or an internet connection for core transfers.
 
-> **Current version: v1.6.0+59**
+> **Current version: v1.6.0+60**
 >
-> Bifrost 1.6.0 restores the published v1.0.0+53 app source and includes a focused Android Wi-Fi multicast discovery fix.
+> Bifrost 1.6.0 restores the published v1.0.0+53 app source, includes Android Wi-Fi multicast handling, and displays discovery startup errors for troubleshooting.
 
 ## Highlights
 
@@ -197,21 +197,21 @@ They build and publish releases automatically.
 The workflows read the version from `pubspec.yaml`:
 
 ```yaml
-version: 1.6.0+59
+version: 1.6.0+60
 ```
 
 When the versioned source is pushed to `main`, the workflows automatically create or update:
 
 ```text
-Bifrost v1.6.0+59
+Bifrost v1.6.0+60
 ```
 
 The release receives assets similar to:
 
 ```text
-Bifrost-Android-1.6.0+59.apk
-Bifrost-Windows-1.6.0+59.exe
-Bifrost-Windows-1.6.0+59-portable.zip
+Bifrost-Android-1.6.0+60.apk
+Bifrost-Windows-1.6.0+60.exe
+Bifrost-Windows-1.6.0+60-portable.zip
 ```
 
 The Windows workflow builds and uploads its packages first. The Android workflow then downloads those matching packages, embeds the Windows installer into the APK, and publishes the Android APK, Windows installer, and Windows portable ZIP together with the release notes.

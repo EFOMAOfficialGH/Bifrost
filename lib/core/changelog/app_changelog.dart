@@ -12,6 +12,13 @@ class AppChangelogEntry {
 
 const appChangelogEntries = <AppChangelogEntry>[
   AppChangelogEntry(
+    version: '1.6.0+60',
+    status: 'Android + Windows release',
+    highlights: [
+      'Nearby now shows which discovery startup step failed and the underlying error details.',
+    ],
+  ),
+  AppChangelogEntry(
     version: '1.6.0+59',
     status: 'Android + Windows release',
     highlights: [

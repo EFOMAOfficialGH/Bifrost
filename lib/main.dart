@@ -39,7 +39,7 @@ final customThemeColorProvider = StateProvider<Color>(
   (ref) => const Color(0xFF3154B8),
 );
 final textColorProvider = StateProvider<Color?>((ref) => null);
-const bifrostVersion = '1.6.0+59';
+const bifrostVersion = '1.6.0+60';
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();

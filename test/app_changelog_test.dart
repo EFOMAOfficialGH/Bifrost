@@ -3,6 +3,7 @@ import 'package:bifrost/core/changelog/app_changelog.dart';
 
 void main() {
   const expectedVersions = <String>[
+    '1.6.0+60',
     '1.6.0+59',
     '1.0.0+53',
     '0.15.2+52',

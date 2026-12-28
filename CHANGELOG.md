@@ -1,3 +1,7 @@
+## 1.6.0+60 — Discovery error details
+
+- Show the failing discovery startup stage and underlying exception instead of a generic error, making Android network failures diagnosable from the Nearby screen.
+
 ## 1.6.0+59 — Android discovery fix
 
 - Acquire and release Android's Wi-Fi multicast lock during LAN discovery so Android can receive peer-discovery packets.
